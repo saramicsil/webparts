@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot CAIXA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            padding: 10px;
+        }
+
+        .chatbot-container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .chatbot-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0066b3 0%, #004785 100%);
+            color: #ffffff;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(0, 102, 179, 0.4);
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(0, 102, 179, 0.6);
+        }
+
+        .chatbot-window {
+            display: none;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .chatbot-window.aberto {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #0066b3 0%, #004785 100%);
+            color: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            font-size: 1.2rem;
+        }
+
+        .chatbot-fechar {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+        }
+
+        .chatbot-mensagens {
+            padding: 20px;
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        .mensagem {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .mensagem-bot {
+            justify-content: flex-start;
+        }
+
+        .mensagem-usuario {
+            justify-content: flex-end;
+        }
+
+        .mensagem-conteudo {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .mensagem-bot .mensagem-conteudo {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+        }
+
+        .mensagem-usuario .mensagem-conteudo {
+            background: #0066b3;
+            color: #ffffff;
+        }
+
+        .chatbot-opcoes {
+            padding: 15px;
+            background: #ffffff;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .opcoes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-opcao {
+            padding: 10px;
+            background: #f5f5f5;
+            border: 2px solid #0066b3;
+            border-radius: 8px;
+            color: #0066b3;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-opcao:hover {
+            background: #0066b3;
+            color: #ffffff;
+        }
+
+        .btn-atendente {
+            width: 100%;
+            padding: 12px;
+            background: #f37021;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-atendente:hover {
+            background: #d95f1a;
+        }
+
+        .chatbot-input {
+            padding: 15px;
+            background: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: #0066b3;
+        }
+
+        .chatbot-input button {
+            padding: 10px 20px;
+            background: #0066b3;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input button:hover {
+            background: #004785;
+        }
+    </style>
+</head>
+<body>
+    <div class="chatbot-container">
+        <button class="chatbot-button" onclick="toggleChatbot()">💬</button>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h4>Assistente Ágil CAIXA</h4>
+                <button class="chatbot-fechar" onclick="toggleChatbot()">✕</button>
+            </div>
+            
+            <div class="chatbot-mensagens" id="chatbotMensagens">
+                <div class="mensagem mensagem-bot">
+                    <div class="mensagem-conteudo">
+                        Olá! Sou o Assistente Ágil da CAIXA. Como posso ajudar você hoje?
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-opcoes">
+                <div class="opcoes-grid">
+                    <button class="btn-opcao" onclick="enviarOpcao('Frameworks')">🎯 Frameworks</button>
+                    <button class="btn-opcao" onclick="enviarOpcao('Cerimônias')">🤝 Cerimônias</button>
+                    <button class="btn-opcao" onclick="enviarOpcao('Métricas')">📊 Métricas</button>
+                    <button class="btn-opcao" onclick="enviarOpcao('Ferramentas')">⚙️ Ferramentas</button>
+                </div>
+                <button class="btn-atendente" onclick="alert('Conectando com atendente humano...')">👤 Falar com um atendente</button>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Digite sua mensagem..." onkeypress="if(event.key==='Enter') enviarMensagem()">
+                <button onclick="enviarMensagem()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChatbot() {
+            const chatbot = document.getElementById('chatbotWindow');
+            chatbot.classList.toggle('aberto');
+        }
+
+        function enviarMensagem() {
+            const input = document.getElementById('chatbotInput');
+            const mensagem = input.value.trim();
+            
+            if (mensagem) {
+                adicionarMensagem(mensagem, 'usuario');
+                input.value = '';
+                
+                setTimeout(() => {
+                    const resposta = gerarResposta(mensagem);
+                    adicionarMensagem(resposta, 'bot');
+                }, 1000);
+            }
+        }
+
+        function enviarOpcao(opcao) {
+            adicionarMensagem(`Quero saber sobre: ${opcao}`, 'usuario');
+            
+            setTimeout(() => {
+                const resposta = gerarRespostaOpcao(opcao);
+                adicionarMensagem(resposta, 'bot');
+            }, 1000);
+        }
+
+        function adicionarMensagem(texto, tipo) {
+            const container = document.getElementById('chatbotMensagens');
+            const mensagem = document.createElement('div');
+            mensagem.className = `mensagem mensagem-${tipo}`;
+            
+            const conteudo = document.createElement('div');
+            conteudo.className = 'mensagem-conteudo';
+            conteudo.textContent = texto;
+            
+            mensagem.appendChild(conteudo);
+            container.appendChild(mensagem);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function gerarResposta(mensagem) {
+            const msg = mensagem.toLowerCase();
+            
+            if (msg.includes('scrum')) {
+                return 'Scrum é um framework ágil para gestão de projetos complexos. Quer saber sobre papéis, eventos ou artefatos?';
+            } else if (msg.includes('kanban')) {
+                return 'Kanban é um método visual de gestão de fluxo de trabalho. Posso te mostrar exemplos práticos!';
+            } else if (msg.includes('safe')) {
+                return 'SAFe é o framework para escalar agilidade em grandes organizações. Temos material completo sobre isso!';
+            } else if (msg.includes('métrica')) {
+                return 'Temos várias métricas ágeis: Velocity, Lead Time, Cycle Time, CFD. Qual te interessa?';
+            } else {
+                return 'Entendi sua pergunta! Posso te direcionar para a seção específica ou conectar com um especialista.';
+            }
+        }
+
+        function gerarRespostaOpcao(opcao) {
+            const respostas = {
+                'Frameworks': 'Temos conteúdo sobre Scrum, Kanban, SAFe, XP, Lean e muito mais! Verifique a seção Frameworks.',
+                'Cerimônias': 'Nossas principais cerimônias: Daily, Planning, Review, Retrospectiva. Quer detalhes de alguma específica?',
+                'Métricas': 'Veja a seção de Dashboard com KPIs: Taxa de Adoção, Velocity, Satisfação e muito mais!',
+                'Ferramentas': 'Acesse SIPGC, RTC, SIBTI, SIMFE e outras ferramentas pela seção de Acesso Rápido!'
+            };
+            
+            return respostas[opcao] || 'Posso te ajudar com isso! Navegue pelas seções ou me faça uma pergunta.';
+        }
+    </script>
+</body>
+</html>

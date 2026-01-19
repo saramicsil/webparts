@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramentas Rápidas CAIXA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            padding: 20px;
+        }
+
+        .secao-titulo {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            margin-bottom: 25px;
+            border-left: 6px solid #0066b3;
+        }
+
+        .secao-titulo h2 {
+            color: #0066b3;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .secao-titulo p {
+            color: #666666;
+            font-size: 1.1rem;
+        }
+
+        .ferramentas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .ferramenta-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .ferramenta-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            border-color: #f37021;
+        }
+
+        .ferramenta-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .ferramenta-card h4 {
+            color: #0066b3;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .ferramenta-card p {
+            color: #666666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .ferramentas-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .secao-titulo {
+                padding: 20px;
+            }
+            
+            .secao-titulo h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="secao-titulo">
+        <h2>⚙️ Ferramentas de Acesso Rápido</h2>
+        <p>Links diretos para as principais ferramentas do ecossistema CAIXA</p>
+    </div>
+
+    <div class="ferramentas-grid">
+        <div class="ferramenta-card" onclick="window.open('https://sipgc.caixa', '_blank')">
+            <div class="ferramenta-icon">📊</div>
+            <h4>SIPGC</h4>
+            <p>Sistema de Gestão de Projetos</p>
+        </div>
+        <div class="ferramenta-card" onclick="window.open('https://rtc.caixa', '_blank')">
+            <div class="ferramenta-icon">🔧</div>
+            <h4>RTC</h4>
+            <p>Rational Team Concert</p>
+        </div>
+        <div class="ferramenta-card" onclick="window.open('https://sibti.caixa', '_blank')">
+            <div class="ferramenta-icon">💻</div>
+            <h4>SIBTI</h4>
+            <p>Sistema Integrado BTI</p>
+        </div>
+        <div class="ferramenta-card" onclick="window.open('https://simfe.caixa', '_blank')">
+            <div class="ferramenta-icon">📈</div>
+            <h4>SIMFE</h4>
+            <p>Sistema de Medição</p>
+        </div>
+        <div class="ferramenta-card" onclick="window.open('https://ppds.caixa', '_blank')">
+            <div class="ferramenta-icon">🎯</div>
+            <h4>PPDS</h4>
+            <p>Portal de Dados</p>
+        </div>
+        <div class="ferramenta-card" onclick="alert('Jira Enterprise - Em breve')">
+            <div class="ferramenta-icon">📋</div>
+            <h4>Jira</h4>
+            <p>Gestão de Tarefas</p>
+        </div>
+        <div class="ferramenta-card" onclick="alert('Confluence - Em breve')">
+            <div class="ferramenta-icon">📚</div>
+            <h4>Confluence</h4>
+            <p>Base de Conhecimento</p>
+        </div>
+        <div class="ferramenta-card" onclick="alert('Teams - Em breve')">
+            <div class="ferramenta-icon">💬</div>
+            <h4>Teams</h4>
+            <p>Colaboração em Tempo Real</p>
+        </div>
+    </div>
+</body>
+</html>

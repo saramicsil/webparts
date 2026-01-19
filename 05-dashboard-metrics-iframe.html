@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Métricas CAIXA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            padding: 20px;
+        }
+
+        .secao-titulo {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            margin-bottom: 25px;
+            border-left: 6px solid #0066b3;
+        }
+
+        .secao-titulo h2 {
+            color: #0066b3;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .secao-titulo p {
+            color: #666666;
+            font-size: 1.1rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #0066b3;
+            cursor: pointer;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            border-left-color: #f37021;
+        }
+
+        .metric-valor {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0066b3;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            color: #666666;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .metric-variacao {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .positivo {
+            color: #4caf50;
+        }
+
+        .negativo {
+            color: #f44336;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .secao-titulo {
+                padding: 20px;
+            }
+            
+            .secao-titulo h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="secao-titulo">
+        <h2>📊 Indicadores de Desempenho</h2>
+        <p>Acompanhe os principais KPIs do Capítulo de Agilidade</p>
+    </div>
+
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-valor">87%</div>
+            <div class="metric-label">Taxa de Adoção Ágil</div>
+            <div class="metric-variacao positivo">↑ +12% vs. trimestre anterior</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-valor">234</div>
+            <div class="metric-label">Equipes Capacitadas</div>
+            <div class="metric-variacao positivo">↑ +18 este mês</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-valor">4.7/5</div>
+            <div class="metric-label">Satisfação dos Times</div>
+            <div class="metric-variacao positivo">↑ Excelente avaliação</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-valor">1.2k</div>
+            <div class="metric-label">Colaboradores Treinados</div>
+            <div class="metric-variacao positivo">↑ +156 este trimestre</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-valor">42</div>
+            <div class="metric-label">Projetos Ativos</div>
+            <div class="metric-variacao positivo">↑ +5 novos projetos</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-valor">93%</div>
+            <div class="metric-label">Entregas no Prazo</div>
+            <div class="metric-variacao positivo">↑ +7% de eficiência</div>
+        </div>
+    </div>
+</body>
+</html>

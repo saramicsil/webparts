@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Banner CAIXA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            padding: 20px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #0066b3 0%, #004785 100%);
+            color: #ffffff;
+            padding: 60px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(243, 112, 33, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-banner h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-banner p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primario {
+            background: #f37021;
+            color: #ffffff;
+        }
+
+        .btn-primario:hover {
+            background: #d95f1a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(243, 112, 33, 0.4);
+        }
+
+        .btn-secundario {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-secundario:hover {
+            background: #ffffff;
+            color: #0066b3;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .hero-banner {
+                padding: 40px 20px;
+            }
+            
+            .hero-banner h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-banner p {
+                font-size: 1.1rem;
+            }
+            
+            .btn-hero {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Bem-vindo ao Capítulo de Agilidade CAIXA</h1>
+            <p>Seu hub completo de metodologias ágeis: Scrum, Kanban, SAFe e muito mais. Informação rápida e prática para o agilista que busca excelência.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn-hero btn-primario" onclick="alert('Navegando para Conteúdo...'); return false;">Explorar Conteúdo</a>
+                <a href="#" class="btn-hero btn-secundario" onclick="alert('Navegando para Trilhas...'); return false;">Trilhas de Aprendizagem</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
